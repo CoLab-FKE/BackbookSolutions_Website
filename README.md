@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 2BS – Bacbook Solution, Lda · Site institucional
 
-## Getting Started
+Site de página única em Next.js (App Router) + Tailwind CSS v4, com animações em `motion`.
+Toda a conversão é feita por WhatsApp.
 
-First, run the development server:
+## Começar
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # definir NEXT_PUBLIC_WHATSAPP_NUMBER (formato 258XXXXXXXXX)
+npm install
+npm run dev                  # http://localhost:3000
+npm run build                # build de produção
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Onde mudar o quê
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Quero mudar… | Ficheiro |
+|---|---|
+| Nome, contactos, número do WhatsApp, redes sociais, menu | `src/config/site.ts` |
+| Produtos do catálogo (máquinas e peças) | `src/data/products.ts` |
+| Serviços (e esconder os empresariais) | `src/data/services.ts` |
+| Depoimentos | `src/data/testimonials.ts` |
+| Textos das secções (títulos, subtítulos, botões) | `src/data/content.ts` |
+| Mensagens enviadas para o WhatsApp | `src/lib/whatsapp.ts` |
+| Cores, fontes e animações (tokens) | `src/app/globals.css` (`@theme`) |
+| SEO (título, descrição, Open Graph) | `src/app/layout.tsx` + `src/config/site.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Acrescentar um produto
 
-## Learn More
+Adicionar um objecto ao array `products` em `src/data/products.ts`:
 
-To learn more about Next.js, take a look at the following resources:
+```ts
+{
+  ref: "MAQ-012",                       // referência única, aparece na mensagem do WhatsApp
+  name: "Escavadora XYZ",
+  category: "escavadoras",              // ver productCategories
+  image: "/assets/images/maquinas/escavadora-xyz.jpg",
+  imageAlt: "Escavadora de rastos XYZ amarela",
+  shortDescription: "1 a 2 linhas para o card.",
+  description: "Texto completo, mostrado no modal.",
+  specs: ["Rastos", "Lança e balde"],   // só informação genérica e verdadeira
+  price: 150000,                        // opcional; sem preço mostra "Preço sob consulta"
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+As imagens ficam em `public/assets/images/` (`maquinas/`, `pecas/`, `servicos/`).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Estrutura
 
-## Deploy on Vercel
+```
+src/
+  app/                 layout (fontes, metadata, botão WhatsApp), página, robots e sitemap
+  config/site.ts       configuração central
+  data/                conteúdos tipados (produtos, serviços, depoimentos, textos)
+  @types/              tipos Product, Service, Testimonial
+  lib/                 whatsapp.ts, format.ts (preços), motion.ts (variantes de animação), utils.ts
+  components/
+    layout/            Header, Footer
+    sections/          Hero, ServicesStrip, Services, Catalog, About, WhyUs, Testimonials, FinalCta
+    ui/                componentes reutilizáveis (Button, QuickRequestForm, ProductCard, ProductModal…)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notas
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Animações:** a entrada do hero é feita em CSS (keyframes em `globals.css`) para não atrasar o LCP;
+  o resto usa `motion`. Tudo respeita `prefers-reduced-motion`.
+- **Acessibilidade:** usar o amarelo só em fundos escuros ou como fundo com texto navy (contraste AA).
+- **Desenvolvimento no Windows:** com `next dev`, algumas imagens podem não carregar quando são pedidas
+  muitas em simultâneo (optimizador de imagens). Em produção (`npm run build && npm start`) carregam todas.
