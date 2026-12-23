@@ -1,5 +1,13 @@
 import type { Service } from "@/@types/Service";
-import { Briefcase, Calculator, HardHat, Scale, Sparkles, Tractor, Users } from "lucide-react";
+import {
+  Briefcase,
+  Calculator,
+  HardHat,
+  Scale,
+  Sparkles,
+  Tractor,
+  Users,
+} from "lucide-react";
 
 /**
  * Serviços na ordem de prioridade definida pelo cliente.
@@ -28,18 +36,29 @@ export const services: Service[] = [
     description:
       "Limpeza regular ou pontual de escritórios, edifícios e espaços comerciais, com equipas organizadas e planos à medida do seu espaço.",
     icon: Sparkles,
-    // TODO: adicionar foto em /assets/images/servicos/limpeza-escritorios.jpg e preencher `image` e `imageAlt`.
-    cta: { type: "whatsapp", label: "Pedir orçamento", subject: "limpeza de escritórios e edifícios" },
+    image: "/assets/images/servicos/limpeza-escritorios.jpg",
+    imageAlt: "Homem limpando mesa",
+    cta: {
+      type: "whatsapp",
+      label: "Pedir orçamento",
+      subject: "limpeza de escritórios e edifícios",
+    },
   },
   {
     id: "hst",
     tier: "featured",
     area: "escritorio",
     title: "HST – Higiene e Segurança no Trabalho",
-    description: "Consultoria e formações para ambientes de trabalho mais seguros e em conformidade.",
+    description:
+      "Consultoria e formações para ambientes de trabalho mais seguros e em conformidade.",
     icon: HardHat,
-    // TODO: adicionar foto em /assets/images/servicos/hst.jpg e preencher `image` e `imageAlt`.
-    cta: { type: "whatsapp", label: "Falar sobre HST", subject: "consultoria e formações em HST" },
+    image: "/assets/images/servicos/hst.jpg",
+    imageAlt: "Luvas, capacete e colete",
+    cta: {
+      type: "whatsapp",
+      label: "Falar sobre HST",
+      subject: "consultoria e formações em HST",
+    },
   },
   {
     id: "recursos-humanos",
@@ -72,9 +91,17 @@ export const secondaryServicesGroup = {
   title: "Serviços empresariais",
   description: "Apoio complementar para a gestão do dia a dia da sua empresa.",
   icon: Briefcase,
-  // TODO: adicionar foto em /assets/images/servicos/servicos-empresariais.jpg, se for usada.
-  cta: { label: "Pedir informações", subject: "serviços empresariais (RH, contabilidade ou jurídico)" },
+  image: "/assets/images/servicos/servicos-empresariais.jpg",
+  imageAlt: "Serviços empresariais",
+  cta: {
+    label: "Pedir informações",
+    subject: "serviços empresariais (RH, contabilidade ou jurídico)",
+  },
 };
 
-export const featuredServices = services.filter((service) => service.tier === "featured");
-export const secondaryServices = services.filter((service) => service.tier === "secondary");
+export const featuredServices = services.filter(
+  (service) => service.tier === "featured",
+);
+export const secondaryServices = services.filter(
+  (service) => service.tier === "secondary",
+);
